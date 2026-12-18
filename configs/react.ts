@@ -1,14 +1,22 @@
-import { defineConfig, type OxlintConfig } from 'oxlint';
+import { defineConfig, type OxlintConfig, type OxlintOverride } from 'oxlint';
 
 export default defineConfig<OxlintConfig>({
   plugins: ['react'],
+  categories: {
+    correctness: 'error',
+  },
   rules: {
     'react/button-has-type': 'error',
     'react/display-name': 'error',
     'react/exhaustive-deps': 'error',
     'react/forward-ref-uses-ref': 'error',
     'react/iframe-missing-sandbox': 'error',
-    'react/jsx-key': 'error',
+    'react/immutability': 'off',
+    'react/jsx-filename-extension': ['error', { extensions: ['.jsx', '.tsx'] }],
+    'react/jsx-key': [
+      'error',
+      { checkKeyMustBeforeSpread: true, warnOnDuplicates: true },
+    ],
     'react/jsx-no-comment-textnodes': 'error',
     'react/jsx-no-constructed-context-values': 'error',
     'react/jsx-no-duplicate-props': 'error',
@@ -24,15 +32,29 @@ export default defineConfig<OxlintConfig>({
     'react/no-direct-mutation-state': 'error',
     'react/no-find-dom-node': 'error',
     'react/no-namespace': 'error',
+    'react/no-object-type-as-default-prop': 'error',
+    'react/no-redundant-should-component-update': 'error',
     'react/no-render-return-value': 'error',
     'react/no-string-refs': 'error',
     'react/no-unescaped-entities': 'error',
     'react/no-unknown-property': 'error',
     'react/no-unsafe': 'error',
+    'react/no-unstable-nested-components': ['error', { allowAsProps: true }],
     'react/no-will-update-set-state': 'error',
     'react/require-render-return': 'error',
     'react/rules-of-hooks': 'error',
     'react/style-prop-object': 'error',
     'react/void-dom-elements-no-children': 'error',
   },
+  overrides: [
+    {
+      files: [
+        '**/*.{spec,test}.{js,jsx,ts,mts,tsx}',
+        '**/__tests__/**/*.{js,jsx,ts,mts,tsx}',
+      ],
+      rules: {
+        'react/globals': 'off',
+      },
+    },
+  ] satisfies OxlintOverride[],
 });

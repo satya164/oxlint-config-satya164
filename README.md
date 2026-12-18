@@ -4,10 +4,12 @@ This is my personal [Oxlint](https://oxc.rs/) config. I try to avoid rules which
 
 ## Features
 
-The config includes these plugins:
+The config includes these rule sets:
 
 - [import](https://oxc.rs/docs/guide/usage/linter/rules.html#import)
 - [jest](https://oxc.rs/docs/guide/usage/linter/rules.html#jest)
+- [jsx-a11y](https://oxc.rs/docs/guide/usage/linter/rules.html#jsx-a11y)
+- [oxc](https://oxc.rs/docs/guide/usage/linter/rules.html#oxc)
 - [promise](https://oxc.rs/docs/guide/usage/linter/rules.html#promise)
 - [react](https://oxc.rs/docs/guide/usage/linter/rules.html#react)
 - [typescript](https://oxc.rs/docs/guide/usage/linter/rules.html#typescript)
@@ -24,27 +26,28 @@ First, install the required packages:
 npm install --save-dev oxlint oxlint-config-satya164
 ```
 
-Now create an `oxlint.config.ts` in your project root and compose the configs you need:
+Now create an `oxlint.config.ts` in your project root and add the configs you need to `extends`.
 
 ```ts
-import { compose } from 'oxlint-config-satya164';
+import { defineConfig } from 'oxlint';
 import react from 'oxlint-config-satya164/react';
 import recommended from 'oxlint-config-satya164/recommended';
 
-export default compose(recommended, react);
+export default defineConfig({
+  extends: [recommended, react],
+});
 ```
-
-The `compose` function accepts config objects or nested arrays.
-Configs are applied in order, so later rules and options override earlier ones.
 
 You can also enable type-aware rules:
 
 ```ts
-import { compose } from 'oxlint-config-satya164';
+import { defineConfig } from 'oxlint';
 import recommended from 'oxlint-config-satya164/recommended';
 import typechecked from 'oxlint-config-satya164/typechecked';
 
-export default compose(recommended, typechecked);
+export default defineConfig({
+  extends: [recommended, typechecked],
+});
 ```
 
 Type-aware rules require [`oxlint-tsgolint`](https://www.npmjs.com/package/oxlint-tsgolint):

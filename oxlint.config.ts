@@ -1,8 +1,11 @@
-import { compose } from './configs/index.ts';
+import { defineConfig } from 'oxlint';
+
 import jest from './configs/jest.ts';
 import react from './configs/react.ts';
 import recommended from './configs/recommended.ts';
 import typechecked from './configs/typechecked.ts';
 import vitest from './configs/vitest.ts';
 
-export default compose(recommended, react, typechecked, vitest, jest);
+export default defineConfig({
+  extends: [recommended, react, typechecked, vitest, jest],
+});

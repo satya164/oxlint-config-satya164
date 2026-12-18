@@ -8,10 +8,6 @@
     "dist/configs"
   ],
   "exports": {
-    ".": {
-      "types": "./dist/configs/index.d.ts",
-      "default": "./dist/configs/index.js"
-    },
     "./recommended": {
       "types": "./dist/configs/recommended.d.ts",
       "default": "./dist/configs/recommended.js"
@@ -47,15 +43,18 @@
     "test": "tsc --noEmit && oxlint __tests__/"
   },
   "peerDependencies": {
-    "oxlint": "*"
+    "oxlint": ">= 1.98.0"
   },
   "devDependencies": {
     "@evilmartians/lefthook": "^2.1.10",
     "@release-it/conventional-changelog": "^11.0.1",
     "@types/react": "^19.2.17",
-    "oxlint": "^1.73.0",
-    "oxlint-tsgolint": "^0.24.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "release-it": "^20.2.1",
     "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "@evilmartians/lefthook@2.1.10": true
   }
 }

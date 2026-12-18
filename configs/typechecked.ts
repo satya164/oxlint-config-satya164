@@ -2,13 +2,20 @@ import { defineConfig, type OxlintConfig, type OxlintOverride } from 'oxlint';
 
 export default defineConfig<OxlintConfig>({
   plugins: ['typescript'],
+  categories: {
+    correctness: 'error',
+  },
   options: {
     typeAware: true,
+  },
+  rules: {
+    'typescript/no-implied-eval': 'off',
   },
   overrides: [
     {
       files: ['**/*.{ts,mts,tsx}'],
       rules: {
+        'no-implied-eval': 'off',
         'no-throw-literal': 'off',
         'prefer-promise-reject-errors': 'off',
         'require-await': 'off',
@@ -41,6 +48,7 @@ export default defineConfig<OxlintConfig>({
         'typescript/no-unsafe-argument': 'error',
         'typescript/no-unsafe-assignment': 'error',
         'typescript/no-unsafe-call': 'error',
+        'typescript/no-unsafe-enum-assignment': 'error',
         'typescript/no-unsafe-enum-comparison': 'error',
         'typescript/no-unsafe-member-access': 'error',
         'typescript/no-unsafe-return': 'error',
